@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { USER } from "@/types/types";
-import { fetchApiData, postApiData } from "@/utils/apiDataHandler";
+import { postApiData } from "@/utils/apiDataHandler";
 import ShowToastify from "@/components/ShowToastify";
 import { Flip, Zoom } from "react-toastify";
 
@@ -17,19 +17,11 @@ export default function Register() {
   const isEmpty = (user: USER) => {
     if (user.name === "" || user.email === "" || user.password === "")
       return true;
-    console.log("All filled", user);
     return false;
   };
 
-  const handleGetAllUsers = async () => {
-    const response = await fetchApiData("api/login");
-    console.log("GET Response", response);
-  };
-
   const handleRegister = async () => {
-    console.log("Details :", user, confirmPassword);
     if (!(confirmPassword === user.password)) {
-      console.log("Password is Incorrect");
       return ShowToastify({
         type: "error",
         message: "Password is incorrect",
@@ -40,7 +32,6 @@ export default function Register() {
       });
     }
     if (isEmpty(user)) {
-      console.log("Fill the required fields");
       return ShowToastify({
         type: "error",
         message: "Fill the required fields",
@@ -91,10 +82,6 @@ export default function Register() {
     setUser({ name: "", email: "", password: "" });
     setConfirPassword("");
   };
-
-  useEffect(() => {
-    handleGetAllUsers();
-  }, []);
 
   return (
     <>
@@ -156,12 +143,6 @@ export default function Register() {
           >
             Cancel
           </button>
-          {/* <button
-            className="bg-black text-white px-2 py-2 rounded-md cursor-pointer"
-            onClick={handleGetAllUsers}
-          >
-            Get all users
-          </button> */}
         </div>
       </div>
     </>

@@ -1,4 +1,4 @@
-import { POSTDATA, USER } from "@/types/types";
+import { LOGIN_USER, POSTDATA, USER } from "@/types/types";
 
 export async function fetchApiData(path: string) {
   try {
@@ -9,7 +9,10 @@ export async function fetchApiData(path: string) {
   }
 }
 
-export async function postApiData(path: string, body: POSTDATA | USER) {
+export async function postApiData(
+  path: string,
+  body: POSTDATA | USER | LOGIN_USER,
+) {
   try {
     const response = await fetch(path, {
       method: "POST",

@@ -13,6 +13,11 @@ export type USER = {
   password: string;
 };
 
+export type LOGIN_USER = {
+  email: string;
+  password: string;
+};
+
 export type TOASTIFY_OPTIONS = {
   message: string;
   type?: "default" | "success" | "info" | "warning" | "error";
