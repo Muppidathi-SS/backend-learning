@@ -1,15 +1,17 @@
 import { queryResult } from "@/utils/db";
 import { NextResponse } from "next/server";
+import bcrypt from "bcrypt";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { name, email, password } = body;
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     const query =
-      "INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *";
+      "INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING id, name, email, created_at";
 
-    const result = await queryResult(query, [name, email, password]);
+    const result = await queryResult(query, [name, email, hashedPassword]);
 
     return NextResponse.json(
       {
@@ -22,7 +24,6 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error("API Error:", error);
 
-    // PostgreSQL duplicate/unique constraint
     if (error.code === "23505") {
       return NextResponse.json(
         {

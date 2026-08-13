@@ -6,7 +6,7 @@ import { fetchApiData, postApiData } from "@/utils/apiDataHandler";
 import ShowToastify from "@/components/ShowToastify";
 import { Flip, Zoom } from "react-toastify";
 
-export default function Login() {
+export default function Register() {
   const [confirmPassword, setConfirPassword] = useState<string>("");
   const [user, setUser] = useState<USER>({
     name: "",
@@ -156,12 +156,12 @@ export default function Login() {
           >
             Cancel
           </button>
-          <button
+          {/* <button
             className="bg-black text-white px-2 py-2 rounded-md cursor-pointer"
             onClick={handleGetAllUsers}
           >
             Get all users
-          </button>
+          </button> */}
         </div>
       </div>
     </>
