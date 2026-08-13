@@ -4,3 +4,9 @@ export type POSTDATA = {
   age: number;
   isvote: boolean;
 };
+
+export type USER = {
+  name: string;
+  email: string;
+  password: string;
+};
