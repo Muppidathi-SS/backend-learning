@@ -1,4 +1,4 @@
-import { POSTDATA, USER } from "@/types/learning";
+import { POSTDATA, USER } from "@/types/types";
 
 export async function fetchApiData(path: string) {
   try {
@@ -18,7 +18,7 @@ export async function postApiData(path: string, body: POSTDATA | USER) {
       },
       body: JSON.stringify(body),
     });
-    return response.json();
+    return await response.json();
   } catch (error) {
     console.error(error);
   }

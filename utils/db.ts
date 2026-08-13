@@ -14,7 +14,7 @@ export const createClient = async () => {
 
 export async function queryResult(
   query: string,
-  params: (string | number | null)[] = []
+  params: (string | number | null)[] = [],
 ) {
   const client = await createClient();
   try {
