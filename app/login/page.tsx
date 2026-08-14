@@ -17,6 +17,15 @@ export default function Login() {
     if (searchParams.get("expired") === "true") {
       console.log("Your session expired");
     }
+    if (searchParams.get("logout") === "true") {
+      ShowToastify({
+        message: "Logout Successfully",
+        type: "success",
+        theme: "colored",
+        position: "top-center",
+        transition: Flip,
+      });
+    }
   }, []);
 
   const handleLogin = async () => {
@@ -37,6 +46,7 @@ export default function Login() {
         return;
       }
       if (response.code === "USER_NOT_FOUND") {
+        handleClear();
         return ShowToastify({
           message: "User Not Found",
           type: "error",
