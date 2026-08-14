@@ -1,11 +1,12 @@
 "use client";
 
-import { LOGIN_USER } from "@/types/types";
-import { postApiData } from "@/utils/apiDataHandler";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import ShowToastify from "@/components/ShowToastify";
 import { Flip } from "react-toastify";
+import { LOGIN_USER } from "@/types/types";
+import { postApiData } from "@/utils/apiDataHandler";
+import ShowToastify from "@/components/ShowToastify";
+
 
 export default function Login() {
   const router = useRouter();
@@ -91,6 +92,15 @@ export default function Login() {
             Cancel
           </button>
         </div>
+        <p className="text-gray-500 mt-2">
+          Don't have an account?{" "}
+          <span
+            className="text-black hover:text-blue-500 font-medium cursor-pointer underline"
+            onClick={() => router.push("/register")}
+          >
+            Register
+          </span>
+        </p>
       </div>
     </>
   );

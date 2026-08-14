@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { USER } from "@/types/types";
 import { postApiData } from "@/utils/apiDataHandler";
 import ShowToastify from "@/components/ShowToastify";
-import { Flip, Zoom } from "react-toastify";
+import { Flip } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 export default function Register() {
+  const router = useRouter();
   const [confirmPassword, setConfirPassword] = useState<string>("");
   const [user, setUser] = useState<USER>({
     name: "",
@@ -28,7 +30,7 @@ export default function Register() {
         theme: "colored",
         position: "top-center",
         autoClose: 2000,
-        transition: Zoom,
+        transition: Flip,
       });
     }
     if (isEmpty(user)) {
@@ -38,7 +40,7 @@ export default function Register() {
         theme: "colored",
         position: "top-center",
         autoClose: 2000,
-        transition: Zoom,
+        transition: Flip,
       });
     }
     const response = await postApiData("api/users", user);
@@ -48,7 +50,7 @@ export default function Register() {
         type: "error",
         theme: "colored",
         position: "top-center",
-        transition: Zoom,
+        transition: Flip,
       });
     if (response.code === "EMAIL_ALREADY_EXISTS")
       return ShowToastify({
@@ -56,7 +58,7 @@ export default function Register() {
         type: "error",
         theme: "colored",
         position: "top-center",
-        transition: Zoom,
+        transition: Flip,
       });
     if (response.success) {
       handleClear();
@@ -73,7 +75,7 @@ export default function Register() {
       type: "error",
       theme: "colored",
       position: "top-center",
-      transition: Zoom,
+      transition: Flip,
     });
     handleClear();
   };
@@ -144,6 +146,15 @@ export default function Register() {
             Cancel
           </button>
         </div>
+        <p className="text-gray-500 mt-2">
+          Have an account?{" "}
+          <span
+            className="text-black hover:text-blue-500 font-medium cursor-pointer underline"
+            onClick={() => router.push("/login")}
+          >
+            Login
+          </span>
+        </p>
       </div>
     </>
   );
