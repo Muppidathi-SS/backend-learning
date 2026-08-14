@@ -1,48 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Flip } from "react-toastify";
 import { LOGIN_USER } from "@/types/types";
 import { postApiData } from "@/utils/apiDataHandler";
 import ShowToastify from "@/components/ShowToastify";
 
-
 export default function Login() {
   const router = useRouter();
   const [user, setUser] = useState<LOGIN_USER>({ email: "", password: "" });
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    if (searchParams.get("expired") === "true") {
+      console.log("Your session expired");
+    }
+  }, []);
 
   const handleLogin = async () => {
-    const response = await postApiData("api/login", user);
-    if (response.success) {
-      localStorage.setItem("userName", response.data.name);
-      ShowToastify({
-        message: response.message,
-        type: "success",
-        theme: "colored",
-        position: "top-center",
-        transition: Flip,
-      });
-      router.push("/home");
-      return;
-    }
-    if (response.code === "USER_NOT_FOUND") {
-      return ShowToastify({
-        message: "User Not Found",
-        type: "error",
-        theme: "colored",
-        position: "top-center",
-        transition: Flip,
-      });
-    }
-    if (response.code === "INVALID_CREDENTIALS") {
-      return ShowToastify({
-        message: "Invalid Credentials",
-        type: "error",
-        theme: "colored",
-        position: "top-center",
-        transition: Flip,
-      });
+    try {
+      setIsLoading(true);
+      const response = await postApiData("api/auth/login", user);
+
+      if (response.success) {
+        localStorage.setItem("userName", response.data.name);
+        ShowToastify({
+          message: response.message,
+          type: "success",
+          theme: "colored",
+          position: "top-center",
+          transition: Flip,
+        });
+        router.push("/home");
+        return;
+      }
+      if (response.code === "USER_NOT_FOUND") {
+        return ShowToastify({
+          message: "User Not Found",
+          type: "error",
+          theme: "colored",
+          position: "top-center",
+          transition: Flip,
+        });
+      }
+      if (response.code === "INVALID_CREDENTIALS") {
+        return ShowToastify({
+          message: "Invalid Credentials",
+          type: "error",
+          theme: "colored",
+          position: "top-center",
+          transition: Flip,
+        });
+      }
+    } finally {
+      setIsLoading(false);
     }
   };
 
